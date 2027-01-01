@@ -1,48 +1,57 @@
 # Laporan Pengujian Performa
 
-## Tujuan
-Pengujian dilakukan untuk mengetahui performa aplikasi Sistem Pengaduan Fasilitas Kampus ketika menerima sejumlah request secara bersamaan.
+## 1. Tujuan
 
-## Tools
+Pengujian dilakukan untuk mengetahui performa aplikasi Sistem Pengaduan Fasilitas Kampus ketika menerima request secara bersamaan.
+
+## 2. Tools
+
 - Grafana k6 v2.4.0
 - Docker Compose
 - PHP 8.4
 - PostgreSQL 17
 
-## Skenario Pengujian
-- Virtual Users: 10
-- Durasi: 30 detik
-- Endpoint: GET /health
-- Target: http://localhost:8080/health
+## 3. Skenario Pengujian
 
-## Hasil Pengujian
+Pengujian dilakukan pada aplikasi lokal menggunakan endpoint `GET http://localhost:8080/health`.
 
-| Metrik | Hasil |
-|---|---:|
-| Total HTTP Requests | 300 |
-| Request per Second | 9.80 |
-| Average Response Time | 15.62 ms |
-| Median Response Time | 10.03 ms |
-| P90 Response Time | 28.05 ms |
-| P95 Response Time | 42.51 ms |
-| Maximum Response Time | 95.56 ms |
-| Failed Requests | 0% |
-| Checks Succeeded | 600/600 (100%) |
+| Jenis Pengujian | Virtual Users | Durasi |
+|---|---:|---:|
+| Smoke Test | 1 | 30 detik |
+| Load Test | 25 | 1 menit |
+| Load Test | 50 | 1 menit |
+| Load Test | 100 | 1 menit |
 
-## Threshold
-- HTTP request duration P95 < 500 ms: Passed
-- HTTP request failed rate < 1%: Passed
+## 4. Hasil Pengujian
 
-## Kesimpulan
-Berdasarkan hasil pengujian menggunakan Grafana k6 dengan
-10 virtual users selama 30 detik, aplikasi berhasil menangani
-300 HTTP requests dengan rata-rata waktu respons 15.62 ms.
+| Jenis | VU | Total Request | Rata-rata (ms) | P95 (ms) | Error |
+|---|---:|---:|---:|---:|---:|
+| Smoke Test | 1 | 30 | 9.76 | 12.44 | 0.00% |
+| Load Test | 25 | 1,456 | 38.96 | 39.75 | 0.00% |
+| Load Test | 50 | 2,905 | 40.54 | 68.68 | 0.00% |
+| Load Test | 100 | 5,317 | 136.55 | 335.26 | 0.00% |
 
-Seluruh pemeriksaan berhasil dengan tingkat keberhasilan 100%
-dan tidak ditemukan HTTP request yang gagal. Persentil ke-95
-waktu respons sebesar 42.51 ms juga berada di bawah batas
-500 ms yang ditentukan.
+## 5. Hasil Pemeriksaan
 
-Dengan demikian, aplikasi memenuhi threshold performa pada
-skenario pengujian ini. Hasil tersebut terbatas pada endpoint
-/health dan belum mewakili pengujian seluruh fitur aplikasi.
+Seluruh pemeriksaan HTTP status 200 dan database OK berhasil.
+
+| VU | Checks Berhasil | Checks Gagal |
+|---:|---:|---:|
+| 1 | 60 | 0 |
+| 25 | 2,912 | 0 |
+| 50 | 5,810 | 0 |
+| 100 | 10,634 | 0 |
+
+Target performa:
+- P95 response time < 500 ms.
+- HTTP request failed rate < 1%.
+
+Keempat skenario memenuhi kedua threshold berdasarkan output terminal k6. Seluruh pemeriksaan berhasil tanpa check yang gagal.
+
+## 6. Grafik P95 terhadap Virtual Users
+
+Grafik tersedia pada `results/grafik-p95-vs-vu.svg`.
+
+## 7. Kesimpulan
+
+Aplikasi berhasil menangani pengujian hingga 100 virtual users. Pada pengujian 100 VU, tercatat 5.317 request dengan rata-rata waktu respons 136,55 ms dan P95 sebesar 335,26 ms. Error rate tercatat 0% dan seluruh pemeriksaan berhasil. Peningkatan jumlah virtual users menyebabkan kenaikan waktu respons, terutama pada 100 VU. Pengujian ini terbatas pada endpoint `/health` dan belum mewakili seluruh fitur aplikasi.
