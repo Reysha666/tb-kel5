@@ -1,0 +1,50 @@
+[
+  {
+    "Jenis": "Smoke Test",
+    "VU": 1,
+    "Request": 30,
+    "Rata-rata (ms)": 11.12,
+    "P95 (ms)": 18.15,
+    "Error (%)": 0,
+    "Checks Lulus": 60,
+    "Checks Gagal": 0,
+    "Threshold P95": "LULUS",
+    "Threshold Error": "LULUS"
+  },
+  {
+    "Jenis": "Load Test",
+    "VU": 25,
+    "Request": 1434,
+    "Rata-rata (ms)": 55.05,
+    "P95 (ms)": 58.33,
+    "Error (%)": 0,
+    "Checks Lulus": 2868,
+    "Checks Gagal": 0,
+    "Threshold P95": "LULUS",
+    "Threshold Error": "LULUS"
+  },
+  {
+    "Jenis": "Load Test",
+    "VU": 50,
+    "Request": 2911,
+    "Rata-rata (ms)": 37.92,
+    "P95 (ms)": 91.8,
+    "Error (%)": 0,
+    "Checks Lulus": 5822,
+    "Checks Gagal": 0,
+    "Threshold P95": "LULUS",
+    "Threshold Error": "LULUS"
+  },
+  {
+    "Jenis": "Load Test",
+    "VU": 100,
+    "Request": 5216,
+    "Rata-rata (ms)": 160.01,
+    "P95 (ms)": 388.94,
+    "Error (%)": 0,
+    "Checks Lulus": 10432,
+    "Checks Gagal": 0,
+    "Threshold P95": "LULUS",
+    "Threshold Error": "LULUS"
+  }
+]

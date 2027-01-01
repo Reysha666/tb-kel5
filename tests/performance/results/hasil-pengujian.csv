@@ -1,0 +1,5 @@
+Jenis,VU,Request,Rata-rata (ms),P95 (ms),Error (%),Checks Lulus,Checks Gagal,Threshold P95,Threshold Error
+Smoke Test,1,30,9.76,12.44,0,60,0,LULUS,LULUS
+Load Test,25,1456,38.96,39.75,0,2912,0,LULUS,LULUS
+Load Test,50,2905,40.54,68.68,0,5810,0,LULUS,LULUS
+Load Test,100,5317,136.55,335.26,0,10634,0,LULUS,LULUS
