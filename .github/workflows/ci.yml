@@ -1,3 +1,4 @@
+
 name: ci-cd
 
 on:
@@ -20,6 +21,7 @@ jobs:
         run: |
           REPO="${GITHUB_REPOSITORY,,}"
           echo "IMAGE=ghcr.io/$REPO:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          echo "IMAGE_REPO=ghcr.io/$REPO" >> "$GITHUB_ENV"
 
       - name: Build
         run: docker build -t "$IMAGE" .
@@ -35,3 +37,11 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" \
             | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "$IMAGE"
+          docker tag "$IMAGE" "$IMAGE_REPO:latest"
+          docker push "$IMAGE_REPO:latest"
+
+      - name: Deploy ke Railway
+        if: github.event_name == 'push'
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: npx -y @railway/cli@latest redeploy --service tb-kel5 --yes
